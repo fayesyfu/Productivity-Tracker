@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f0f23">
+  <title>Productivity Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div class="header">
+      <h1>⚡ Productivity</h1>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-settings" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="daily">Daily</button>
+      <button class="tab" data-tab="weekly">Weekly</button>
+      <button class="tab" data-tab="charts">Charts</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- ====== DAILY VIEW ====== -->
+    <div id="view-daily" class="panel-view active">
+      <div class="date-nav">
+        <button id="daily-prev" aria-label="Previous day">&#8249;</button>
+        <span class="date-label" id="daily-date-label"></span>
+        <button id="daily-next" aria-label="Next day">&#8250;</button>
+      </div>
+      <div style="text-align:center;margin-bottom:16px">
+        <button id="daily-today" style="font-size:0.75rem;width:auto;padding:6px 16px;border-radius:16px;background:var(--surface);border:none;color:var(--text);cursor:pointer">Today</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Time Logged <span id="daily-total" style="float:right;color:var(--accent)"></span></div>
+        <div id="daily-cats"></div>
+      </div>
+    </div>
+
+    <!-- ====== WEEKLY VIEW ====== -->
+    <div id="view-weekly" class="panel-view">
+      <div class="date-nav">
+        <button id="weekly-prev">‹</button>
+        <span class="date-label" id="weekly-date-label"></span>
+        <button id="weekly-next">›</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Week Score</div>
+        <div class="overall-score" id="weekly-overall"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Category Progress</div>
+        <div class="weekly-grid" id="weekly-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daily Breakdown</div>
+        <div id="weekly-breakdown"></div>
+      </div>
+    </div>
+
+    <!-- ====== CHARTS VIEW ====== -->
+    <div id="view-charts" class="panel-view">
+      <div class="card">
+        <div class="card-title">Performance Trends</div>
+        <div class="chart-period-tabs">
+          <button class="chart-period-tab active" data-period="daily">Daily (14d)</button>
+          <button class="chart-period-tab" data-period="weekly">Weekly (12w)</button>
+          <button class="chart-period-tab" data-period="quarterly">Quarterly</button>
+        </div>
+        <div class="chart-container">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SETTINGS VIEW ====== -->
+    <div id="view-settings" class="panel-view">
+      <div class="card">
+        <div class="card-title">Weekly Time Quotas</div>
+        <div id="settings-quotas"></div>
+        <div class="quota-total" id="settings-total"></div>
+      </div>
+
+      <div class="card data-section">
+        <div class="card-title">Data Management</div>
+        <button class="btn-sm btn-outline" id="btn-export">📤 Export Data</button>
+        <button class="btn-sm btn-outline" id="btn-import">📥 Import Data</button>
+        <button class="btn btn-danger" id="btn-clear">🗑️ Clear All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
